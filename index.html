@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Om Trader | Premium E-Commerce Store</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Shop premium luxury products online at Om Trader. Explore our exclusive collection with fast Cash on Delivery across India." />
+  <meta name="keywords" content="Om Trader, online shopping, premium skincare, luxury products, cash on delivery" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="announcement-track">
+      <span>✨ PREMIUM LUXURY COLLECTION AVAILABLE NOW &bull; CASH ON DELIVERY ONLY &bull; FAST SHIPPING ALL OVER INDIA ✨</span>
+      <span>✨ PREMIUM LUXURY COLLECTION AVAILABLE NOW &bull; CASH ON DELIVERY ONLY &bull; FAST SHIPPING ALL OVER INDIA ✨</span>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-logo">
+        <a href="#shop" class="logo-link">
+          <span class="logo-text">OM TRADER</span>
+        </a>
+      </div>
+      
+      <nav class="header-nav">
+        <a href="#shop" class="nav-item active" id="nav-shop">Storefront</a>
+        <a href="#contact" class="nav-item" id="nav-contact">Contact Us</a>
+        <a href="#admin" class="nav-item admin-badge" id="nav-admin">Admin Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="open-cart-btn" aria-label="Open Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="app-container">
+    
+    <!-- STOREFRONT VIEW -->
+    <section id="storefront-view" class="app-view">
+      <!-- Hero Banner -->
+      <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-subtitle">WELCOME TO OM TRADER</span>
+          <h1 class="hero-title">Experience the Art of <span class="highlight">Luxury Living</span></h1>
+          <p class="hero-desc">Discover our curated catalog of premium personal care and luxury essentials. Crafted with finest ingredients, delivered right to your doorstep.</p>
+          <a href="#catalog" class="cta-btn-gold">Explore Products <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+      </section>
+
+      <!-- Shop Catalog Section -->
+      <section class="catalog-section" id="catalog">
+        <div class="container">
+          <div class="section-header">
+            <h2>Our Collection</h2>
+            <div class="accent-bar-gold"></div>
+            <p>Elevate your daily rituals with our finest offerings</p>
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-bar">
+            <button class="filter-btn active" data-category="all">All Products</button>
+            <button class="filter-btn" data-category="Skincare">Skincare</button>
+            <button class="filter-btn" data-category="Essentials">Essentials</button>
+          </div>
+
+          <!-- Product Grid -->
+          <div class="product-grid" id="product-list-container">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ADMIN PANEL VIEW -->
+    <section id="admin-view" class="app-view hidden">
+      <div class="container admin-container">
+        <div class="admin-sidebar">
+          <h3>Admin Control</h3>
+          <div class="admin-menu">
+            <button class="admin-menu-btn active" id="btn-admin-products">
+              <i class="fa-solid fa-tags"></i> Manage Products
+            </button>
+            <button class="admin-menu-btn" id="btn-admin-orders">
+              <i class="fa-solid fa-receipt"></i> View Orders
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-main">
+          <!-- MANAGE PRODUCTS TAB -->
+          <div id="admin-products-tab" class="admin-tab">
+            <div class="admin-tab-header">
+              <h2>Product Inventory</h2>
+              <button class="cta-btn-gold" id="open-add-product-btn">
+                <i class="fa-solid fa-plus"></i> Add New Product
+              </button>
+            </div>
+
+            <!-- Product Form (Modal / Collapsible Panel) -->
+            <div id="product-form-modal" class="modal-backdrop hidden">
+              <div class="modal-content admin-form-modal">
+                <div class="modal-header">
+                  <h3>Add New Premium Product</h3>
+                  <button class="close-modal-btn" id="close-product-form-btn">&times;</button>
+                </div>
+                <form id="add-product-form">
+                  <div class="form-group">
+                    <label for="prod-name">Product Name *</label>
+                    <input type="text" id="prod-name" required placeholder="e.g., Saffron Glow Serum" />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="prod-price">Price (₹) *</label>
+                      <input type="number" id="prod-price" required min="1" placeholder="e.g., 999" />
+                    </div>
+                    <div class="form-group">
+                      <label for="prod-category">Category *</label>
+                      <select id="prod-category" required>
+                        <option value="Skincare">Skincare</option>
+                        <option value="Essentials">Essentials</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod-desc">Description *</label>
+                    <textarea id="prod-desc" required rows="3" placeholder="Describe the item's benefits and features..."></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="prod-image">Product Image *</label>
+                    <div class="image-upload-wrapper">
+                      <input type="file" id="prod-image-file" accept="image/*" class="file-input-hidden" />
+                      <button type="button" class="upload-dummy-btn" id="custom-upload-btn">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Product Image
+                      </button>
+                      <span id="uploaded-file-name" class="file-name-display">No file chosen</span>
+                    </div>
+                    <input type="hidden" id="prod-image-base64" required />
+                    <div class="image-preview-box hidden" id="preview-img-container">
+                      <img src="" alt="Preview" id="product-image-preview" />
+                    </div>
+                  </div>
+                  <button type="submit" class="cta-btn-gold btn-block">Save Product to Inventory</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Product Inventory Grid/Table -->
+            <div class="inventory-table-container">
+              <table class="inventory-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Product Details</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-tbody">
+                  <!-- Dynamically populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- VIEW ORDERS TAB -->
+          <div id="admin-orders-tab" class="admin-tab hidden">
+            <div class="admin-tab-header">
+              <h2>Placed Orders Tracker</h2>
+              <span class="order-badge-count" id="total-orders-count">0 Orders</span>
+            </div>
+            
+            <div class="orders-list" id="admin-orders-container">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact-view" class="app-view container section-padding">
+      <div class="section-header">
+        <h2>Contact Our Office</h2>
+        <div class="accent-bar-gold"></div>
+        <p>Get in touch for custom trading inquiries or product support</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon-box">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3>Manufacturing Place</h3>
+          <p>Near Station, Nalasopara East,<br>Mumbai, Maharashtra, India - 401209</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon-box">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <h3>Phone Support</h3>
+          <p>+91 9561163452</p>
+          <p class="sub-text">Mon - Sat: 9:00 AM to 7:00 PM</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon-box">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <h3>Email Us</h3>
+          <p><a href="mailto:mishrakhushi2123@gmail.com" class="contact-link">mishrakhushi2123@gmail.com</a></p>
+          <p class="sub-text">We respond within 24 hours</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Slider Drawer (Slides in from the right) -->
+  <div class="cart-drawer-backdrop" id="cart-drawer-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer-container">
+    <div class="cart-drawer-header">
+      <h3>Your Luxury Cart</h3>
+      <button class="close-cart-btn" id="close-cart-btn">&times;</button>
+    </div>
+    
+    <div class="cart-drawer-items" id="cart-items-list">
+      <!-- Dynamically populated via JS -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span class="total-price" id="cart-total-price">₹0</span>
+      </div>
+      <p class="cod-tag"><i class="fa-solid fa-truck-ramp-box"></i> Cash on Delivery Only</p>
+      <button class="cta-btn-gold btn-block" id="checkout-btn" disabled>Proceed to Secure Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Dialog Modal -->
+  <div class="modal-backdrop hidden" id="checkout-modal">
+    <div class="modal-content checkout-modal-content">
+      <div class="modal-header">
+        <h3>Secure Checkout (COD Only)</h3>
+        <button class="close-modal-btn" id="close-checkout-btn">&times;</button>
+      </div>
+      <form id="checkout-form">
+        <div class="checkout-summary-box">
+          <h4>Order Summary</h4>
+          <div id="checkout-summary-items"></div>
+          <div class="checkout-total-row">
+            <span>Total Payable:</span>
+            <strong id="checkout-total-val">₹0</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cust-name">Full Name *</label>
+          <input type="text" id="cust-name" required placeholder="John Doe" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cust-phone">Mobile Number *</label>
+            <input type="tel" id="cust-phone" required pattern="[0-9]{10}" placeholder="9876543210" title="Please enter 10 digits mobile number" />
+          </div>
+          <div class="form-group">
+            <label for="cust-email">Email Address *</label>
+            <input type="email" id="cust-email" required placeholder="john@example.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cust-address">Full Shipping Address *</label>
+          <textarea id="cust-address" required rows="3" placeholder="House no, Street Name, Landmark, City, State, Pincode"></textarea>
+        </div>
+
+        <div class="payment-method-box">
+          <i class="fa-solid fa-money-bill-wave"></i>
+          <div>
+            <strong>Cash on Delivery (COD) Only</strong>
+            <p>Pay cash when products are delivered to your shipping address.</p>
+          </div>
+        </div>
+
+        <button type="submit" class="cta-btn-gold btn-block">Place COD Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal-backdrop hidden" id="order-success-modal">
+    <div class="modal-content success-modal-content">
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for shopping with Om Trader. Your order is registered as Cash on Delivery.</p>
+      
+      <div class="success-details-card">
+        <p><strong>Order Reference:</strong> <span id="success-order-id">#OM-10023</span></p>
+        <p><strong>Estimated Delivery:</strong> 3-5 Business Days</p>
+        <p><strong>Contact Support:</strong> +91 9561163452</p>
+      </div>
+
+      <div class="success-manufacturing-info">
+        <p><i class="fa-solid fa-industry"></i> <strong>Manufacturing Base:</strong></p>
+        <p>Near Station, Nalasopara East, Mumbai, Maharashtra 401209</p>
+      </div>
+
+      <button class="cta-btn-gold" id="continue-shopping-btn">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3 class="footer-logo">OM TRADER</h3>
+        <p>We pride ourselves in trading and manufacturing premium products. Bringing top-notch organic solutions to your doorstep.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/919561163452" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#shop">Collection</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#admin">Admin Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Reach Us</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Near Station, Nalasopara East, Mumbai 401209</li>
+          <li><i class="fa-solid fa-envelope"></i> mishrakhushi2123@gmail.com</li>
+          <li><i class="fa-solid fa-phone"></i> +91 9561163452</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Om Trader. All Rights Reserved. Crafted with Gold standards.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky WhatsApp Widget -->
+  <a href="https://wa.me/919561163452?text=Hello%20Om%20Trader,%20I'm%20interested%20in%20your%20products." 
+     class="whatsapp-sticky-widget" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     aria-label="Chat with Om Trader on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="whatsapp-badge">1</span>
+  </a>
+
+  <!-- Confetti Canvas (For Order Success Screen) -->
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+
+  <!-- Core JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
